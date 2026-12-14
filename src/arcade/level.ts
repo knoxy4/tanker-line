@@ -25,7 +25,7 @@ export interface Level {
   houses: House[];
 }
 
-function noise(rng: Rng, w: number, h: number, cell: number): Float32Array {
+export function noise(rng: Rng, w: number, h: number, cell: number): Float32Array {
   const gw = Math.ceil(w / cell) + 2;
   const gh = Math.ceil(h / cell) + 2;
   const g = new Float32Array(gw * gh);

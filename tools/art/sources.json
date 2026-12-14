@@ -160,6 +160,19 @@
       "palette": [
         "fire"
       ]
+    },
+    "aircraft/tanker-mini.png": {
+      "file": "s_tanker_102_114801_cut.png",
+      "mode": "solid",
+      "width": 20,
+      "palette": [
+        "livery",
+        "smoke",
+        "ui"
+      ],
+      "remap": {
+        "livery": "retroLivery"
+      }
     }
   }
 }
