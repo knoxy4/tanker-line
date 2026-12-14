@@ -1,0 +1,178 @@
+{
+  "note": "Local renders (FLUX 3 Image Klein, 16 steps, 1024 px). Captions live next to the renders; file names carry the seed.",
+  "tiles": {
+    "grass": {
+      "file": "t_grass_11_114306.png"
+    },
+    "brush": {
+      "file": "t_brush_21_114348_seamless.png"
+    },
+    "timber": {
+      "file": "t_timber_31_114430_seamless.png"
+    },
+    "rock": {
+      "file": "t_rock_41_114510_seamless.png"
+    },
+    "road": {
+      "file": "t_road_52_114557.png",
+      "quantiles": [
+        0.04,
+        0.2,
+        0.8,
+        0.96
+      ]
+    },
+    "water": {
+      "file": "t_water_61_114634.png",
+      "quantiles": [
+        0.03,
+        0.15,
+        0.85,
+        0.97
+      ]
+    },
+    "char": {
+      "file": "t_char_71_114713.png"
+    }
+  },
+  "sprites": {
+    "aircraft/tanker.png": {
+      "file": "s_tanker_102_114801_cut.png",
+      "mode": "solid",
+      "width": 72,
+      "palette": [
+        "livery",
+        "smoke",
+        "ui"
+      ]
+    },
+    "markers/town.png": {
+      "file": "s_town_202_114846_cut.png",
+      "mode": "solid",
+      "width": 40,
+      "palette": [
+        "roofTerracotta",
+        "roofSlate",
+        "roofSand",
+        "roofMoss",
+        "street",
+        "timber",
+        "ui"
+      ]
+    },
+    "markers/base.png": {
+      "file": "s_base_301_114915_cut.png",
+      "mode": "solid",
+      "width": 40,
+      "palette": [
+        "road",
+        "street",
+        "timber",
+        "ui"
+      ]
+    },
+    "fx/drop-curtain-1.png": {
+      "file": "f_curtain_401_114948.png",
+      "mode": "glow",
+      "width": 28,
+      "palette": [
+        "retardant"
+      ],
+      "dither": true
+    },
+    "fx/drop-curtain-2.png": {
+      "file": "f_curtain_402_114952.png",
+      "mode": "glow",
+      "width": 28,
+      "palette": [
+        "retardant"
+      ],
+      "dither": true
+    },
+    "fx/drop-curtain-3.png": {
+      "file": "f_curtain_403_114956.png",
+      "mode": "glow",
+      "width": 28,
+      "palette": [
+        "retardant"
+      ],
+      "dither": true
+    },
+    "fx/smoke-puff.png": {
+      "file": "f_smoke_501_115007.png",
+      "mode": "glow",
+      "width": 24,
+      "palette": [
+        "smoke"
+      ]
+    },
+    "fx/smoke-billow.png": {
+      "file": "f_smoke_502_115011.png",
+      "mode": "glow",
+      "width": 24,
+      "palette": [
+        "smoke"
+      ]
+    },
+    "fx/smoke-haze.png": {
+      "file": "f_smoke_503_115014.png",
+      "mode": "glow",
+      "width": 24,
+      "palette": [
+        "smoke"
+      ]
+    },
+    "fx/smoke-dark.png": {
+      "file": "f_smoke_504_115017.png",
+      "mode": "glow",
+      "width": 24,
+      "palette": [
+        "smoke"
+      ]
+    },
+    "aircraft/tanker-retro.png": {
+      "file": "s_tanker_102_114801_cut.png",
+      "mode": "solid",
+      "width": 40,
+      "palette": [
+        "livery",
+        "smoke",
+        "ui"
+      ],
+      "remap": {
+        "livery": "retroLivery"
+      }
+    },
+    "fx/whirl.png": {
+      "file": "f_whirl_601_120322.png",
+      "mode": "glow",
+      "width": 28,
+      "palette": [
+        "fire",
+        "smoke",
+        "char"
+      ]
+    },
+    "fx/fireball.png": {
+      "file": "f_fireball_702_120344.png",
+      "mode": "glow",
+      "width": 9,
+      "palette": [
+        "fire"
+      ]
+    },
+    "aircraft/tanker-mini.png": {
+      "file": "s_tanker_102_114801_cut.png",
+      "mode": "solid",
+      "width": 20,
+      "palette": [
+        "livery",
+        "smoke",
+        "ui"
+      ],
+      "remap": {
+        "livery": "retroLivery"
+      }
+    }
+  }
+}

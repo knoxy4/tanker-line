@@ -5,6 +5,8 @@ import { Sandbox } from './Sandbox';
 
 const REPO = 'https://github.com/knoxy4/tanker-line';
 const PLAY = `${import.meta.env.BASE_URL}play/`;
+const ARCADE = `${import.meta.env.BASE_URL}arcade/`;
+const CAPTURE = `${import.meta.env.BASE_URL}capture/`;
 
 export function Landing() {
   const [status, setStatus] = useState('T+0:00');
@@ -50,6 +52,8 @@ function Hero({ status, setStatus }: { status: string; setStatus: (s: string) =>
         <span className="font-mono text-sm font-semibold tracking-[0.35em] text-orange-300">TANKER LINE</span>
         <div className="flex gap-5 font-mono text-xs tracking-widest text-emerald-100/70">
           <a className="hover:text-white" href="#loop">LOOP</a>
+          <a className="hover:text-white" href={ARCADE}>ARCADE</a>
+          <a className="hover:text-white" href={CAPTURE}>CAPTURE</a>
           <a className="hover:text-white" href="#sandbox">SANDBOX</a>
           <a className="hover:text-white" href="#model">MODEL</a>
           <a className="hover:text-white" href={REPO}>GITHUB</a>
@@ -78,7 +82,13 @@ function Hero({ status, setStatus }: { status: string; setStatus: (s: string) =>
           </div>
         ) : (
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href="#sandbox" className="rounded-xl bg-orange-500 px-5 py-3 font-semibold text-black shadow-lg shadow-orange-500/20 hover:bg-orange-400">
+          <a href={ARCADE} className="rounded-xl bg-orange-500 px-5 py-3 font-semibold text-black shadow-lg shadow-orange-500/20 hover:bg-orange-400">
+            Play the arcade
+          </a>
+          <a href={CAPTURE} className="rounded-xl border border-orange-400/40 bg-orange-500/10 px-5 py-3 font-semibold text-orange-200 hover:bg-orange-500/20">
+            Play capture
+          </a>
+          <a href="#sandbox" className="rounded-xl border border-white/15 bg-white/5 px-5 py-3 font-semibold hover:bg-white/10">
             Try the sandbox
           </a>
           <a href={REPO} className="rounded-xl border border-white/15 bg-white/5 px-5 py-3 font-semibold hover:bg-white/10">

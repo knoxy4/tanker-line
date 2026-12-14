@@ -39,7 +39,7 @@ export function Sandbox() {
     const canvas = ref.current!;
     const ctx = canvas.getContext('2d')!;
     let world = createWorld(seed);
-    let painter = new GridPainter(world.scenario.grid);
+    let painter = new GridPainter(world.scenario.grid, { townMask: world.scenario.townMask, base: world.scenario.base });
     let payload = PAYLOAD;
     let emptyAt: number | null = null;
     let raf = 0;
@@ -51,7 +51,7 @@ export function Sandbox() {
 
     reset.current = () => {
       world = createWorld(seed);
-      painter = new GridPainter(world.scenario.grid);
+      painter = new GridPainter(world.scenario.grid, { townMask: world.scenario.townMask, base: world.scenario.base });
       payload = PAYLOAD;
       emptyAt = null;
       acc = 0;
@@ -113,8 +113,8 @@ export function Sandbox() {
         emptyAt = null;
       }
       const { w, h } = fitCanvas(canvas);
-      const { townMask, base } = world.scenario;
-      painter.draw(ctx, w, h, { townMask, base });
+      painter.paint(world.t);
+      painter.blit(ctx, 0, 0, w, h);
 
       if (++hudTick % 6 === 0) {
         const k = windAt(world.scenario.windSchedule, world.t);
