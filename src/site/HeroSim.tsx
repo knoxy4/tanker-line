@@ -1,7 +1,7 @@
 /** The landing-page hero: the scripted demo run, live, with the tanker flying its plan. */
 import { useEffect, useRef } from 'react';
 import { createDemo, nextShiftIn, stepDemo, windAt, WORLD_DT } from '../core';
-import { asset, fitCanvas, GridPainter, loadImage } from './gridCanvas';
+import { asset, fitCanvas, GridPainter, loadImage, PX, silhouette } from './gridCanvas';
 
 const SPEED = 4; // sim seconds per real second
 const LOOP_AT = 260; // sim seconds, then restart
@@ -13,14 +13,22 @@ export function HeroSim({ onStatus }: { onStatus?: (s: string) => void }) {
     const canvas = ref.current!;
     const ctx = canvas.getContext('2d')!;
     let demo = createDemo();
-    let painter = new GridPainter(demo.world.scenario.grid);
+    const newPainter = () => new GridPainter(demo.world.scenario.grid, { townMask: demo.world.scenario.townMask, base: demo.world.scenario.base });
+    let painter = newPainter();
     let tanker: HTMLImageElement | null = null;
+    let shadow: HTMLCanvasElement | null = null;
+    const curtains: HTMLImageElement[] = [];
     let raf = 0;
     let last = performance.now();
     let acc = 0;
     let lastStatus = '';
     let alive = true;
-    loadImage(asset('aircraft/tanker.png')).then((im) => alive && (tanker = im));
+    loadImage(asset('aircraft/tanker.png')).then((im) => {
+      if (!alive) return;
+      tanker = im;
+      shadow = silhouette(im);
+    });
+    for (const n of [1, 2, 3]) loadImage(asset(`fx/drop-curtain-${n}.png`)).then((im) => alive && curtains.push(im));
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // ?capture: freeze the clock and expose a seek hook, for rendering the README/social media.
     const params = new URLSearchParams(window.location.search);
@@ -30,7 +38,7 @@ export function HeroSim({ onStatus }: { onStatus?: (s: string) => void }) {
       (window as unknown as { __seek: (t: number) => void }).__seek = (t: number) => {
         if (t < demo.world.t) {
           demo = createDemo();
-          painter = new GridPainter(demo.world.scenario.grid);
+          painter = newPainter();
         }
         while (demo.world.t < t) stepDemo(demo);
       };
@@ -48,38 +56,43 @@ export function HeroSim({ onStatus }: { onStatus?: (s: string) => void }) {
       }
       if (!capture && demo.world.t > LOOP_AT) {
         demo = createDemo();
-        painter = new GridPainter(demo.world.scenario.grid);
+        painter = newPainter();
       }
       const { w, h } = fitCanvas(canvas);
-      const { grid, townMask, base } = demo.world.scenario;
+      const { grid } = demo.world.scenario;
       // Wide screens: put the action (ignition at x~90 .. town edge at x~275) right of the headline.
       const wide = !bare && w > h * 1.1;
       const s = wide ? Math.max((w * 0.56) / 185, h / 200) : Math.max(w / grid.width, h / grid.height);
       const mw = grid.width * s;
       const mh = grid.height * s;
-      const ox = wide ? w * 0.42 - 90 * s : (w - mw) / 2;
-      const oy = (h - mh) / 2;
+      const ox = Math.round(wide ? w * 0.42 - 90 * s : (w - mw) / 2);
+      const oy = Math.round((h - mh) / 2);
       ctx.fillStyle = '#0b0f0c';
       ctx.fillRect(0, 0, w, h);
-      ctx.save();
-      ctx.translate(ox, oy);
-      painter.draw(ctx, mw, mh, { townMask, base });
+      const art = painter.paint(demo.world.t);
       const tk = demo.tanker;
-      if (tanker && tk.visible) {
-        const size = 18 * s;
-        const draw = (dx: number, dy: number, alpha: number, shadow: boolean) => {
-          ctx.save();
-          ctx.translate(tk.x * s + dx, tk.y * s + dy);
-          ctx.rotate(tk.heading + Math.PI / 2); // sprite is nose-up
-          ctx.globalAlpha = alpha;
-          if (shadow) ctx.filter = 'brightness(0) blur(2px)';
-          ctx.drawImage(tanker!, -size / 2, -size / 2, size, (size * tanker!.height) / tanker!.width);
-          ctx.restore();
+      if (tanker && shadow && tk.visible) {
+        const tw = tanker.width;
+        const th = tanker.height;
+        const x = Math.round(tk.x * PX);
+        const y = Math.round(tk.y * PX);
+        const rot = tk.heading + Math.PI / 2; // sprites are nose-up
+        const sprite = (img: CanvasImageSource, dx: number, dy: number, iw: number, ih: number, alpha: number, ax = iw / 2, ay = ih / 2) => {
+          art.save();
+          art.translate(x + dx, y + dy);
+          art.rotate(rot);
+          art.globalAlpha = alpha;
+          art.drawImage(img, -Math.round(ax), -Math.round(ay), iw, ih);
+          art.restore();
         };
-        draw(3 * s, 4 * s, 0.35, true);
-        draw(0, 0, 1, false);
+        sprite(shadow, 3 * PX, 4 * PX, tw, th, 0.3);
+        if (tk.dropping && curtains.length) {
+          const c = curtains[Math.floor(demo.world.t * 5) % curtains.length]!;
+          sprite(c, 0, 0, c.width, c.height, 0.95, c.width / 2, -th * 0.1);
+        }
+        sprite(tanker, 0, 0, tw, th, 1);
       }
-      ctx.restore();
+      painter.blit(ctx, ox, oy, mw, mh);
 
       if (onStatus) {
         const t = demo.world.t;

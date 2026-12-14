@@ -38,7 +38,7 @@ but the plane is only how you get there. **The game is reading the fire.**
 
 |   |   |
 |---|---|
-| <img src="public/assets/fx/ember-streak.png" width="48"> | **A fire starts upwind of a town.** It spreads cell by cell. Grass races and burns out. Timber crawls and burns long. Uphill runs fast. |
+| <img src="public/assets/fx/ember-glow.png" width="48"> | **A fire starts upwind of a town.** It spreads cell by cell. Grass races and burns out. Timber crawls and burns long. Uphill runs fast. |
 | <img src="public/assets/aircraft/tanker.png" width="48"> | **Fly out and drop.** Retardant goes *ahead* of the fire to pre-treat fuel, and it lasts. It isn't a bullet you shoot at flames. |
 | <img src="public/assets/markers/base.png" width="48"> | **Every load is a round trip.** Payload is finite and the base is far away, so each drop is a bet on where the fire *will* be. |
 | <img src="public/assets/markers/wind-arrow.png" width="48"> | **The wind shifts.** You get fifteen seconds of warning. Did you pinch the flank it was running at, or the one it's about to turn to? |
