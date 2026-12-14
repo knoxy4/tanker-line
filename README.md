@@ -5,6 +5,8 @@
 <p align="center">
   <a href="https://knoxy4.github.io/tanker-line/"><b>▶ Live page + playable sandbox</b></a>
   &nbsp;·&nbsp;
+  <a href="https://knoxy4.github.io/tanker-line/arcade/"><b>▶ Arcade mode</b></a>
+  &nbsp;·&nbsp;
   <a href="docs/BUILD_PLAN.md">Build plan</a>
   &nbsp;·&nbsp;
   <a href="#roadmap">Roadmap</a>
@@ -81,10 +83,11 @@ React 19 · TypeScript (strict) · Vite · Tailwind v4 · Zustand 5 · PixiJS v8
 
 ```
 src/core/     the pure, deterministic sim. No pixi/react/DOM, no Math.random, no Date.now: lint enforces it (and a test proves the lint fires)
-src/render/   rendering. Pixi mount + a pure grid palette shared by every renderer
+src/render/   rendering. Pixi mount + the pixel terrain and palette shared by every renderer
 src/ui/       React HUD + a tiny Zustand store (HUD snapshot only)
 src/app/      the fixed-step loop (Prompt 3)
 src/site/     the landing page, hero sim and sandbox
+src/arcade/   arcade mode: retro top scroller, fire as the enemy
 tools/        headless runner and media renderer (no browser)
 docs/         build plan, phased agent prompts, parked ideas, research
 ```

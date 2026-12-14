@@ -188,6 +188,11 @@ def main():
         pal = palette_of(*s["palette"])
         if s["mode"] == "solid":
             img = solid_sprite(src / s["file"], s["width"], pal, s.get("outline", True))
+            for a, b in s.get("remap", {}).items():  # swap one ramp for another, entry by entry
+                arr = np.asarray(img).copy()
+                for ca, cb in zip(RAMPS[a], RAMPS[b]):
+                    arr[(arr[..., :3] == ca).all(-1), :3] = cb
+                img = Image.fromarray(arr)
         else:
             img = glow_sprite(src / s["file"], s["width"], pal, dither=s.get("dither", False))
         (ASSETS / out).parent.mkdir(parents=True, exist_ok=True)

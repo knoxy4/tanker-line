@@ -14,7 +14,12 @@ import { TILE_SIZE, TILES } from './tiles.gen';
 export interface TerrainOptions {
   townMask?: Uint8Array;
   base?: { x: number; y: number; r: number };
+  /** Arcade look: flatter tiles (3 of 5 ramp steps), no hillshade. */
+  retro?: boolean;
 }
+
+/** Retro: squeeze the 5 tile levels onto the middle 3 ramp steps, so ground reads flat behind sprites. */
+const RETRO_LEVEL = [1, 2, 2, 2, 3];
 
 const LITTLE_ENDIAN = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1;
 const pack = ([r, g, b]: RGB): number =>
@@ -86,7 +91,7 @@ export class PixelTerrain {
   }
 
   /** Static unburned terrain, plus the list of base-ring pixel indices. */
-  private paintBase({ townMask, base }: TerrainOptions): Uint32Array {
+  private paintBase({ townMask, base, retro }: TerrainOptions): Uint32Array {
     const { width: gw, height: gh, fuel, elevation, load } = this.grid;
     const W = this.width;
     const T = tiles();
@@ -98,8 +103,8 @@ export class PixelTerrain {
         // Hillshade (light from the northwest) + fuel load -> a whole-step ramp offset.
         const ex = (elevation[cx > 0 ? i - 1 : i]! - elevation[cx < gw - 1 ? i + 1 : i]!) * 0.5;
         const ey = (elevation[cy > 0 ? i - gw : i]! - elevation[cy < gh - 1 ? i + gw : i]!) * 0.5;
-        let shade = f === Fuel.WATER ? 0 : 2.4 * (ex + ey);
-        if (f === Fuel.GRASS || f === Fuel.BRUSH || f === Fuel.TIMBER) shade += (load[i]! - 1) * 1.2;
+        let shade = f === Fuel.WATER || retro ? 0 : 2.4 * (ex + ey);
+        if (!retro && (f === Fuel.GRASS || f === Fuel.BRUSH || f === Fuel.TIMBER)) shade += (load[i]! - 1) * 1.2;
         const town = townMask !== undefined && townMask[i] === 1;
         const roof = town && f === Fuel.BRUSH;
         const tile = town ? street : T[FUEL_TILE[f] ?? 'rock'];
@@ -133,7 +138,8 @@ export class PixelTerrain {
               else c = along < mid ? roofRamp[2]! : roofRamp[0]!;
               if (c !== OUTLINE_PX && Math.abs(along - mid) >= 1 && (ridgeVertical ? ly : lx) % 3 === 0) c = roofRamp[1]!;
             } else {
-              const lv = tile[(py % TILE_SIZE) * TILE_SIZE + (px % TILE_SIZE)]! + shade;
+              const t0 = tile[(py % TILE_SIZE) * TILE_SIZE + (px % TILE_SIZE)]!;
+              const lv = (retro ? RETRO_LEVEL[t0]! : t0) + shade;
               const k = lv < 0 ? 0 : lv > 4 ? 4 : Math.round(lv);
               c = ramp[k]!;
             }

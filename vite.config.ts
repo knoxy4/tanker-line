@@ -12,6 +12,7 @@ export default defineConfig(({ mode }) => ({
       input: {
         site: resolve(import.meta.dirname, 'index.html'),
         play: resolve(import.meta.dirname, 'play/index.html'),
+        arcade: resolve(import.meta.dirname, 'arcade/index.html'),
       },
     },
   },

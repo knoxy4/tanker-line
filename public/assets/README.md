@@ -11,6 +11,9 @@ art pixels and scale the whole frame with nearest-neighbour.
 | Path | What | Size |
 |---|---|---|
 | `aircraft/tanker.png` | Fictional twin-engine tanker, top-down, nose up. Slate teal + mustard livery | 72 px span |
+| `aircraft/tanker-retro.png` | Arcade tanker: same render, brighter fictional livery | 40 px span |
+| `fx/whirl.png` | Arcade enemy: fire whirl from above (rotate in 90° steps to spin) | 28 px |
+| `fx/fireball.png` | Arcade enemy shot: ember ball, flames trail up | 9 px |
 | `fx/drop-curtain-{1,2,3}.png` | Retardant spray seen from above, narrow end at the aircraft (draw behind it) | 28 px wide |
 | `fx/ember-{glow,spark,streak,leaf}.png` | Ember particles, hand-pixeled | 1–5 px |
 | `fx/smoke-{puff,billow,haze,dark}.png` | Smoke puffs | 24 px |

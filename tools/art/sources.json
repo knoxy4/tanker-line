@@ -129,6 +129,37 @@
       "palette": [
         "smoke"
       ]
+    },
+    "aircraft/tanker-retro.png": {
+      "file": "s_tanker_102_114801_cut.png",
+      "mode": "solid",
+      "width": 40,
+      "palette": [
+        "livery",
+        "smoke",
+        "ui"
+      ],
+      "remap": {
+        "livery": "retroLivery"
+      }
+    },
+    "fx/whirl.png": {
+      "file": "f_whirl_601_120322.png",
+      "mode": "glow",
+      "width": 28,
+      "palette": [
+        "fire",
+        "smoke",
+        "char"
+      ]
+    },
+    "fx/fireball.png": {
+      "file": "f_fireball_702_120344.png",
+      "mode": "glow",
+      "width": 9,
+      "palette": [
+        "fire"
+      ]
     }
   }
 }

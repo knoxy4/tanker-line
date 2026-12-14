@@ -22,6 +22,8 @@ export const RAMPS = {
   smoke: [[70, 68, 66], [110, 106, 102], [150, 146, 140], [190, 186, 180], [222, 220, 214]],
   /** Fictional tanker livery: slate teal + mustard. Never the real agency's white/red. */
   livery: [[24, 32, 58], [38, 72, 80], [58, 104, 110], [90, 140, 140], [176, 132, 36], [214, 170, 58], [238, 206, 110]],
+  /** Arcade livery: same fictional scheme, pushed bright so the player reads over any ground. */
+  retroLivery: [[30, 96, 120], [48, 150, 166], [96, 200, 204], [170, 236, 228], [200, 150, 30], [246, 196, 52], [255, 236, 130]],
   roofTerracotta: [[110, 52, 38], [150, 76, 54], [184, 104, 72]],
   roofSlate: [[64, 70, 84], [90, 98, 114], [122, 130, 146]],
   roofSand: [[138, 112, 80], [174, 146, 106], [206, 180, 136]],
