@@ -4,4 +4,5 @@ export * from './scenario';
 export * from './world';
 export * from './score';
 export type * from './aircraft';
-export type * from './drop';
+export * from './drop';
+export * from './demo';

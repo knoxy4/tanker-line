@@ -8,11 +8,13 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:pages": "tsc -b && vite build --mode pages",
     "preview": "vite preview",
     "lint": "eslint .",
     "test": "vitest run",
     "typecheck": "tsc -b",
-    "headless": "tsx tools/headless.ts"
+    "headless": "tsx tools/headless.ts",
+    "media": "tsx tools/media.ts"
   },
   "dependencies": {
     "pixi.js": "^8.23.0",
@@ -22,6 +24,8 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.3",
